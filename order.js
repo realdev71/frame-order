@@ -1,7 +1,8 @@
-import {readdirSync} from 'node:fs';
+import { solve } from './src/solve.ts'
 
-const dir = process.argv[2] ?? '/frames';
-const frames = readdirSync(dir).filter(name => name.endsWith('.png')).sort();
-for (const name of frames.reverse()) {
-  console.log(name);
+try {
+  for (const name of solve(process.argv[2] ?? '/frames')) console.log(name)
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error)
+  process.exitCode = 1
 }
